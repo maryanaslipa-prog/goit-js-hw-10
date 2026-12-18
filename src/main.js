@@ -9,11 +9,11 @@ form.addEventListener('submit', e => {
   const row = addOrderRow(drink);
   makeOrder(PREP_TIME[drink], state === 'fulfilled')
     .then(delay => {
-      row.classList.replace('row-pending', 'row-fulfilled');
+      row.classList.replace('row-pending', 'row-ok');
       row.textContent = `✅ ${drink} · готово за ${delay} мс`;
     })
     .catch(delay => {
-      row.classList.replace('row-pending', 'row-rejected');
+      row.classList.replace('row-pending', 'row-err');
       row.textContent = `❌ ${drink} · відхилено за ${delay} мс`;
     })
     .finally(() => {
